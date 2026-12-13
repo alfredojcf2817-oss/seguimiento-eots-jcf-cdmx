@@ -1382,7 +1382,7 @@
 <label for="v166ViewerSearch">Buscar nombre, apellidos, CURP o actividad</label><input id="v166ViewerSearch" type="search" placeholder="Buscar personal o actividad..." oninput="v166RenderViewerTable()">
 <p id="v166ViewerStatus" role="status"></p><p id="v166ViewerCount"></p><div class="v7-table-wrap" id="v166ViewerTable"></div>
 </div></div>
-<section id="v168Visitas" class="modulo"><div class="v168-shell"><div class="v168-heading"><div><h2>Visitas territoriales</h2><p class="v168-subtitle">Seguimiento y cuestionarios de centros de trabajo</p></div><span class="v168-badge">V16.8.21</span></div><p id="v168Status" role="status" aria-live="polite"></p><div id="v168Area"></div></div></section>
+<section id="v168Visitas" class="modulo"><div class="v168-shell"><div class="v168-heading"><div><h2>Visitas territoriales</h2><p class="v168-subtitle">Seguimiento y cuestionarios de centros de trabajo</p></div><span class="v168-badge">V16.8.24</span></div><p id="v168Status" role="status" aria-live="polite"></p><div id="v168Area"></div></div></section>
 <footer class="jcf-institutional-footer" aria-label="Créditos institucionales">
         <strong>Sistema de Seguimiento EOT´s</strong>
         <span>Desarrollado por la Oficina Estatal del Programa Jóvenes Construyendo el Futuro en la Ciudad de México</span>
@@ -3615,6 +3615,7 @@ async function v166CheckShared(){
 #v168Visitas button:disabled{opacity:.55;cursor:not-allowed}
 #v168Visitas .v168-badge{display:inline-block;background:#f6e8ed;color:#691b31;padding:5px 9px;border-radius:999px;font-size:12px;font-weight:600}
 #v168Visitas .v168-badge.done{background:#edf2e4;color:#526b32}
+#v168Visitas [hidden]{display:none!important}
 #v168Visitas .v168-field{display:flex;flex-direction:column;gap:7px;font-weight:600;font-size:13px;color:#333;min-width:0;margin:0}
 #v168Visitas .v168-field input,#v168Visitas .v168-field textarea,#v168Visitas .v168-person input{display:block;width:100%;min-width:0;box-sizing:border-box;border:1px solid #d9d5d7;border-radius:9px;padding:11px 12px;font-size:16px;background:white;color:#242424;font-family:inherit}
 #v168Visitas .v168-field input:focus,#v168Visitas .v168-field textarea:focus,#v168Visitas .v168-person input:focus{outline:2px solid #838e5d;outline-offset:1px}
@@ -3664,6 +3665,6 @@ function v167Offline(){const host=v167('v167Area');host.append(v167El('h3','Sinc
 <script src="./v167_public_offline.js?v=1672" defer></script>
 
 <style id="eots-v16821-offline-css">body.eots-visits-offline #appView .sidebar,body.eots-visits-offline #appView .v162-bottom-nav,body.eots-visits-offline #appView .v162-mobile-header,body.eots-visits-offline #appView .v162-backdrop{display:none!important}body.eots-visits-offline #appView .content{margin-left:0!important;width:100%!important}body.eots-visits-offline #appView .content .modulo:not(#v168Visitas){display:none!important}body.eots-visits-offline #v168Visitas{display:block!important}body.eots-visits-offline #appView .content>footer{display:none!important}</style>
-<script src="./visitas_v168.js?v=16823" defer></script>
+<script src="./visitas_v168.js?v=16824" defer></script>
 </body>
 </html>
