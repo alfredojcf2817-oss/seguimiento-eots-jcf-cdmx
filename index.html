@@ -1492,7 +1492,7 @@
       google.script.run
         .withSuccessHandler(function(res) {
           if (!res.ok) {
-            if(window.v168Visitas?.restoreOffline?.())return;
+            if(!navigator.onLine&&window.v168Visitas?.restoreOffline?.())return;
             cerrarSesionLocal();return;
           }
 
@@ -1551,6 +1551,9 @@
     }
 
     function cerrarSesionLocal() {
+      window.v168Visitas?.resetSession?.();
+      localStorage.removeItem("EOTS_VISITAS_OFFLINE_MODE");
+      document.body.classList.remove("eots-visits-offline");
       // Conservar controles del menú antes de finalizar la sesión.
       const menuActual=document.getElementById('v11GroupedMenu');
       const menuBase=document.getElementById('v11OriginalMenu');
@@ -3394,7 +3397,7 @@ const V164_TIMES=[['60','60 min'],['120','2 hrs'],['180','3 hrs'],['240','4 hrs'
 let v164People=[],v164GuardTimer=null,v164Checking=false;
 let v165Pending=new Map();
 function v164StopGuard(){if(v164GuardTimer)clearInterval(v164GuardTimer);v164GuardTimer=null;}
-function v164Expire(){if(window.v168Visitas?.restoreOffline?.())return;v164StopGuard();localStorage.removeItem('TOKEN_EOTS');localStorage.removeItem('USUARIO_EOTS');TOKEN='';USUARIO=null;window.location.reload();}
+function v164Expire(){if(!navigator.onLine&&window.v168Visitas?.restoreOffline?.())return;if(document.getElementById('v168Form')){const msg=document.getElementById('v168Status');if(msg)msg.textContent='Sesión vencida. Guarda tu cuestionario localmente antes de volver a iniciar sesión.';v164StopGuard();return;}cerrarSesionLocal();}
 function v164CheckSession(){
  if(!TOKEN||v164Checking||document.hidden||window.v168Visitas?.isOffline?.())return;
  v164Checking=true;
@@ -3661,6 +3664,6 @@ function v167Offline(){const host=v167('v167Area');host.append(v167El('h3','Sinc
 <script src="./v167_public_offline.js?v=1672" defer></script>
 
 <style id="eots-v16821-offline-css">body.eots-visits-offline #appView .sidebar,body.eots-visits-offline #appView .v162-bottom-nav,body.eots-visits-offline #appView .v162-mobile-header,body.eots-visits-offline #appView .v162-backdrop{display:none!important}body.eots-visits-offline #appView .content{margin-left:0!important;width:100%!important}body.eots-visits-offline #appView .content .modulo:not(#v168Visitas){display:none!important}body.eots-visits-offline #v168Visitas{display:block!important}body.eots-visits-offline #appView .content>footer{display:none!important}</style>
-<script src="./visitas_v168.js?v=16821" defer></script>
+<script src="./visitas_v168.js?v=16822" defer></script>
 </body>
 </html>
