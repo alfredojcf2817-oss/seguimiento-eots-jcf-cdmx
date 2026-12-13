@@ -1,5 +1,5 @@
-const CACHE='eots-v16823-static';
-const ASSETS=['./','./index.html','./v167_public_offline.js','./visitas_v168.js','./visitas_v168.js?v=16823','./manifest.webmanifest','./favicon_eots.svg','./favicon_eots.png','./logo_jcf_blanco.svg','./logo_eots.png'];
+const CACHE='eots-v16824-static';
+const ASSETS=['./','./index.html','./v167_public_offline.js','./visitas_v168.js','./visitas_v168.js?v=16824','./manifest.webmanifest','./favicon_eots.svg','./favicon_eots.png','./logo_jcf_blanco.svg','./logo_eots.png'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('eots-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',event=>{const r=event.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==self.location.origin)return;const base=new URL('./',self.location.href).pathname,local=u.pathname.startsWith(base)?u.pathname.slice(base.length):null;if(local===null||!(local===''||ASSETS.some(a=>a!=='./'&&local===a.split('?')[0].slice(2))))return;event.respondWith(fetch(r).then(async res=>{if(res.ok){const clone=res.clone();try{await (await caches.open(CACHE)).put(r,clone)}catch(e){}}return res}).catch(async()=>await caches.match(r)||await caches.match('./'+local)||(r.mode==='navigate'?await caches.match('./index.html'):null)||Response.error()))});
